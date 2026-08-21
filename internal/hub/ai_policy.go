@@ -33,8 +33,10 @@ func validApplicationTransition(from, to AIApplicationStatus) bool {
 	case ApplicationApproved:
 		return to == ApplicationActive || to == ApplicationCancelled
 	case ApplicationActive:
+		return aiClosedTransition(to)
+	case ApplicationClosed:
 		return to == ApplicationClosed
-	case ApplicationClosed, ApplicationCancelled:
+	case ApplicationCancelled:
 		return false
 	default:
 		return false

@@ -359,3 +359,12 @@ func (s *AIServices) ListApplications(ctx context.Context, query AIQuery) (AIQue
 	}
 	return AIQueryResult{Applications: slices.Clone(items[query.Offset:end]), Total: len(items)}, nil
 }
+
+// AI workflow boundary 28 keeps the public transition explicit for audit and replay.
+func aiWorkflowBoundary28(value string) string {
+	return value
+}
+
+func aiClosedTransition(to AIApplicationStatus) bool {
+	return to == ApplicationClosed
+}
